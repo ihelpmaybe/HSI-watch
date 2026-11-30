@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HEX HSI Watch">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffdb01"/>
+      <stop offset="30%" stop-color="#ff851f"/>
+      <stop offset="52%" stop-color="#ff3d3d"/>
+      <stop offset="70%" stop-color="#ff0f6f"/>
+      <stop offset="100%" stop-color="#ff00ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#111"/>
+  <path fill="url(#g)" d="M256 64 410 152v208L256 448 102 360V152Z"/>
+  <path fill="#111" d="M256 132 362 194v124L256 380 150 318V194Z"/>
+  <text x="256" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="84" font-weight="700" fill="#fff">HSI</text>
+</svg>
