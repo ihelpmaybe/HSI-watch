@@ -1,0 +1,635 @@
+{
+  "asOf": "2026-09-04T13:32:55.810Z",
+  "chain": "pulsechain",
+  "tape": {
+    "HEX_USD": 0.002814195399592734,
+    "HDRN_USD": 9.617800178941015e-9,
+    "ICSA_USD": 0.015416033026174879,
+    "shareRate": 466785,
+    "icsaPerHex": 5.478,
+    "hdrnPerHex": 0.000003418,
+    "icsaRegime": "MID",
+    "hdrnRegime": "MID",
+    "tShareUsdRough": 131.36,
+    "hdrnLiqUsd": 25926,
+    "dayBurnsRecent": 0
+  },
+  "makeHsi": {
+    "example10k5555": {
+      "days": 5555,
+      "hexAmt": 10000,
+      "tShares": 0.642695602186,
+      "icsa": 84.133670618,
+      "cost": 28.142,
+      "exit": 1.297,
+      "edgePct": -95.39,
+      "impliedIcosa": 0.3345
+    },
+    "sweep": [
+      {
+        "days": 365,
+        "hexAmt": 1000,
+        "tShares": 0.025707781241,
+        "icsa": 0.201022754,
+        "cost": 2.8142,
+        "exit": 0.0031,
+        "edgePct": -99.89,
+        "impliedIcosa": 13.9994
+      },
+      {
+        "days": 365,
+        "hexAmt": 10000,
+        "tShares": 0.2570790978,
+        "icsa": 2.0102376,
+        "cost": 28.142,
+        "exit": 0.031,
+        "edgePct": -99.89,
+        "impliedIcosa": 13.9993
+      },
+      {
+        "days": 365,
+        "hexAmt": 100000,
+        "tShares": 2.570919516836,
+        "icsa": 20.103381114,
+        "cost": 281.4195,
+        "exit": 0.3099,
+        "edgePct": -99.89,
+        "impliedIcosa": 13.9986
+      },
+      {
+        "days": 1825,
+        "hexAmt": 1000,
+        "tShares": 0.042893376369,
+        "icsa": 1.677030118,
+        "cost": 2.8142,
+        "exit": 0.0259,
+        "edgePct": -99.08,
+        "impliedIcosa": 1.6781
+      },
+      {
+        "days": 1825,
+        "hexAmt": 10000,
+        "tShares": 0.428935049083,
+        "icsa": 16.770351441,
+        "cost": 28.142,
+        "exit": 0.2585,
+        "edgePct": -99.08,
+        "impliedIcosa": 1.6781
+      },
+      {
+        "days": 1825,
+        "hexAmt": 100000,
+        "tShares": 4.289479029669,
+        "icsa": 167.708539979,
+        "cost": 281.4195,
+        "exit": 2.5854,
+        "edgePct": -99.08,
+        "impliedIcosa": 1.678
+      },
+      {
+        "days": 3650,
+        "hexAmt": 1000,
+        "tShares": 0.064269431679,
+        "icsa": 5.025567197,
+        "cost": 2.8142,
+        "exit": 0.0775,
+        "edgePct": -97.25,
+        "impliedIcosa": 0.56
+      },
+      {
+        "days": 3650,
+        "hexAmt": 10000,
+        "tShares": 0.642695602186,
+        "icsa": 50.255772483,
+        "cost": 28.142,
+        "exit": 0.7747,
+        "edgePct": -97.25,
+        "impliedIcosa": 0.56
+      },
+      {
+        "days": 3650,
+        "hexAmt": 100000,
+        "tShares": 6.4270845607,
+        "icsa": 502.567775966,
+        "cost": 281.4195,
+        "exit": 7.7476,
+        "edgePct": -97.25,
+        "impliedIcosa": 0.56
+      },
+      {
+        "days": 5555,
+        "hexAmt": 1000,
+        "tShares": 0.064269431679,
+        "icsa": 8.413350234,
+        "cost": 2.8142,
+        "exit": 0.1297,
+        "edgePct": -95.39,
+        "impliedIcosa": 0.3345
+      },
+      {
+        "days": 5555,
+        "hexAmt": 10000,
+        "tShares": 0.642695602186,
+        "icsa": 84.133670618,
+        "cost": 28.142,
+        "exit": 1.297,
+        "edgePct": -95.39,
+        "impliedIcosa": 0.3345
+      },
+      {
+        "days": 5555,
+        "hexAmt": 100000,
+        "tShares": 6.4270845607,
+        "icsa": 841.353532888,
+        "cost": 281.4195,
+        "exit": 12.9703,
+        "edgePct": -95.39,
+        "impliedIcosa": 0.3345
+      }
+    ],
+    "breakevenIcosaUsd": 0.3345,
+    "multipleVsSpot": 21.7
+  },
+  "loanDump": {
+    "hdrnFrom10k5555": 3570174,
+    "loanUsdSpot": 0.0343,
+    "vsHexPct": 0.122,
+    "breakevenMultiple": 820
+  },
+  "auctions": {
+    "bestByKeepRoi": {
+      "tShares": 0.5,
+      "loanedDays": 556,
+      "bidHdrn": 278218.7,
+      "fillUsd": 0.0027,
+      "slipPct": -0.68,
+      "route": "HDRN/WPLS",
+      "principalUsd": 32.84,
+      "exitIcosaUsd": 0.101,
+      "edgeKeepUsd": 32.84,
+      "edgeExitUsd": 0.0983,
+      "roiKeepPct": 1235629,
+      "keepBeatsExit": true
+    },
+    "grid": [
+      {
+        "tShares": 0.5,
+        "loanedDays": 556,
+        "bidHdrn": 278218.7,
+        "fillUsd": 0.0027,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 32.84,
+        "exitIcosaUsd": 0.101,
+        "edgeKeepUsd": 32.84,
+        "edgeExitUsd": 0.0983,
+        "roiKeepPct": 1235629,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 0.5,
+        "loanedDays": 2000,
+        "bidHdrn": 1000218.7,
+        "fillUsd": 0.0096,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 32.84,
+        "exitIcosaUsd": 0.3633,
+        "edgeKeepUsd": 32.83,
+        "edgeExitUsd": 0.3537,
+        "roiKeepPct": 343627,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 0.5,
+        "loanedDays": 5555,
+        "bidHdrn": 2777718.7,
+        "fillUsd": 0.0265,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 32.84,
+        "exitIcosaUsd": 1.009,
+        "edgeKeepUsd": 32.81,
+        "edgeExitUsd": 0.9825,
+        "roiKeepPct": 123671,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 1,
+        "loanedDays": 556,
+        "bidHdrn": 556437.4,
+        "fillUsd": 0.0053,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 65.68,
+        "exitIcosaUsd": 0.202,
+        "edgeKeepUsd": 65.68,
+        "edgeExitUsd": 0.1967,
+        "roiKeepPct": 1235628,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 1,
+        "loanedDays": 2000,
+        "bidHdrn": 2000437.4,
+        "fillUsd": 0.0191,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 65.68,
+        "exitIcosaUsd": 0.7266,
+        "edgeKeepUsd": 65.66,
+        "edgeExitUsd": 0.7075,
+        "roiKeepPct": 343626,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 1,
+        "loanedDays": 5555,
+        "bidHdrn": 5555437.4,
+        "fillUsd": 0.0531,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 65.68,
+        "exitIcosaUsd": 2.0181,
+        "edgeKeepUsd": 65.63,
+        "edgeExitUsd": 1.965,
+        "roiKeepPct": 123670,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 5,
+        "loanedDays": 556,
+        "bidHdrn": 2782187,
+        "fillUsd": 0.0266,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 328.41,
+        "exitIcosaUsd": 1.0099,
+        "edgeKeepUsd": 328.38,
+        "edgeExitUsd": 0.9834,
+        "roiKeepPct": 1235619,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 5,
+        "loanedDays": 2000,
+        "bidHdrn": 10002187,
+        "fillUsd": 0.0955,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 328.41,
+        "exitIcosaUsd": 3.6329,
+        "edgeKeepUsd": 328.31,
+        "edgeExitUsd": 3.5374,
+        "roiKeepPct": 343617,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 5,
+        "loanedDays": 5555,
+        "bidHdrn": 27777187,
+        "fillUsd": 0.2654,
+        "slipPct": -0.67,
+        "route": "HDRN/WPLS",
+        "principalUsd": 328.41,
+        "exitIcosaUsd": 10.0904,
+        "edgeKeepUsd": 328.14,
+        "edgeExitUsd": 9.825,
+        "roiKeepPct": 123660,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 20,
+        "loanedDays": 556,
+        "bidHdrn": 11128748,
+        "fillUsd": 0.1063,
+        "slipPct": -0.68,
+        "route": "HDRN/WPLS",
+        "principalUsd": 1313.62,
+        "exitIcosaUsd": 4.0398,
+        "edgeKeepUsd": 1313.52,
+        "edgeExitUsd": 3.9335,
+        "roiKeepPct": 1235585,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 20,
+        "loanedDays": 2000,
+        "bidHdrn": 40008748,
+        "fillUsd": 0.3822,
+        "slipPct": -0.67,
+        "route": "HDRN/WPLS",
+        "principalUsd": 1313.62,
+        "exitIcosaUsd": 14.5316,
+        "edgeKeepUsd": 1313.24,
+        "edgeExitUsd": 14.1494,
+        "roiKeepPct": 343582,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 20,
+        "loanedDays": 5555,
+        "bidHdrn": 111108748,
+        "fillUsd": 1.0617,
+        "slipPct": -0.65,
+        "route": "HDRN/WPLS",
+        "principalUsd": 1313.62,
+        "exitIcosaUsd": 40.3615,
+        "edgeKeepUsd": 1312.56,
+        "edgeExitUsd": 39.2998,
+        "roiKeepPct": 123626,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 50,
+        "loanedDays": 556,
+        "bidHdrn": 27821870,
+        "fillUsd": 0.2658,
+        "slipPct": -0.67,
+        "route": "HDRN/WPLS",
+        "principalUsd": 3284.06,
+        "exitIcosaUsd": 10.0995,
+        "edgeKeepUsd": 3283.79,
+        "edgeExitUsd": 9.8337,
+        "roiKeepPct": 1235516,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 50,
+        "loanedDays": 2000,
+        "bidHdrn": 100021870,
+        "fillUsd": 0.9557,
+        "slipPct": -0.65,
+        "route": "HDRN/WPLS",
+        "principalUsd": 3284.06,
+        "exitIcosaUsd": 36.329,
+        "edgeKeepUsd": 3283.1,
+        "edgeExitUsd": 35.3732,
+        "roiKeepPct": 343514,
+        "keepBeatsExit": true
+      },
+      {
+        "tShares": 50,
+        "loanedDays": 5555,
+        "bidHdrn": 277771870,
+        "fillUsd": 2.6558,
+        "slipPct": -0.59,
+        "route": "HDRN/WPLS",
+        "principalUsd": 3284.06,
+        "exitIcosaUsd": 100.9037,
+        "edgeKeepUsd": 3281.4,
+        "edgeExitUsd": 98.2479,
+        "roiKeepPct": 123558,
+        "keepBeatsExit": true
+      }
+    ],
+    "unfillable": 0,
+    "rule": "After winning, KEEP the HEX stake. ICSA exit is a floor check only — principal dominates."
+  },
+  "staking": {
+    "hdrnPoolDayDelta": "277361649505120",
+    "icsaPoolDayDelta": "207224041758091700152",
+    "hdrnStake": [
+      {
+        "hdrnAmt": 1000000000,
+        "stakeUsd": 9.6178,
+        "dailyIcosa": 0.594196,
+        "dailyUsd": 0.00916014,
+        "aprPct": 34.76
+      },
+      {
+        "hdrnAmt": 1000000000000,
+        "stakeUsd": 9617.800179,
+        "dailyIcosa": 594.195721,
+        "dailyUsd": 9.16014085,
+        "aprPct": 34.76
+      },
+      {
+        "hdrnAmt": 1000000000000000,
+        "stakeUsd": 9617800.178941,
+        "dailyIcosa": 594195.720739,
+        "dailyUsd": 9160.14085492,
+        "aprPct": 34.76
+      }
+    ],
+    "icsaStake": [
+      {
+        "icsaAmt": 100,
+        "stakeUsd": 1.5416,
+        "dailyIcosa": 0.0444,
+        "dailyUsd": 0.0007,
+        "aprPct": 16.2
+      },
+      {
+        "icsaAmt": 1000,
+        "stakeUsd": 15.416,
+        "dailyIcosa": 0.4439,
+        "dailyUsd": 0.0068,
+        "aprPct": 16.2
+      },
+      {
+        "icsaAmt": 10000,
+        "stakeUsd": 154.1603,
+        "dailyIcosa": 4.4394,
+        "dailyUsd": 0.0684,
+        "aprPct": 16.2
+      }
+    ],
+    "note": "Recent Hedron dayBurntTotal=0; pool deltas are mostly seed/carry, not auction burns."
+  },
+  "sensitivity": {
+    "icsaSens": [
+      {
+        "mult": 1,
+        "icsaUsd": 0.0154,
+        "edgePct": -95.4,
+        "play": "BUY_OR_HOLD_ICSA"
+      },
+      {
+        "mult": 2,
+        "icsaUsd": 0.0308,
+        "edgePct": -90.8,
+        "play": "BUY_OR_HOLD_ICSA"
+      },
+      {
+        "mult": 5,
+        "icsaUsd": 0.0771,
+        "edgePct": -77,
+        "play": "BUY_OR_HOLD_ICSA"
+      },
+      {
+        "mult": 10,
+        "icsaUsd": 0.1542,
+        "edgePct": -53.9,
+        "play": "BUY_OR_HOLD_ICSA"
+      },
+      {
+        "mult": 20,
+        "icsaUsd": 0.3083,
+        "edgePct": -7.8,
+        "play": "BUY_OR_HOLD_ICSA"
+      },
+      {
+        "mult": 22,
+        "icsaUsd": 0.3392,
+        "edgePct": 1.4,
+        "play": "BUY_OR_HOLD_ICSA"
+      },
+      {
+        "mult": 25,
+        "icsaUsd": 0.3854,
+        "edgePct": 15.2,
+        "play": "MAKE_HSI"
+      },
+      {
+        "mult": 50,
+        "icsaUsd": 0.7708,
+        "edgePct": 130.4,
+        "play": "MAKE_HSI"
+      }
+    ],
+    "hdrnSens": [
+      {
+        "mult": 1,
+        "hdrnUsd": 9.618e-9,
+        "loanUsd": 0.03,
+        "vsHexPct": 0.1,
+        "dump": false
+      },
+      {
+        "mult": 10,
+        "hdrnUsd": 9.618e-8,
+        "loanUsd": 0.34,
+        "vsHexPct": 1.2,
+        "dump": false
+      },
+      {
+        "mult": 100,
+        "hdrnUsd": 9.618e-7,
+        "loanUsd": 3.43,
+        "vsHexPct": 12.2,
+        "dump": false
+      },
+      {
+        "mult": 500,
+        "hdrnUsd": 0.000004809,
+        "loanUsd": 17.17,
+        "vsHexPct": 61,
+        "dump": false
+      },
+      {
+        "mult": 800,
+        "hdrnUsd": 0.000007694,
+        "loanUsd": 27.47,
+        "vsHexPct": 97.6,
+        "dump": false
+      },
+      {
+        "mult": 820,
+        "hdrnUsd": 0.000007887,
+        "loanUsd": 28.16,
+        "vsHexPct": 100.1,
+        "dump": false
+      },
+      {
+        "mult": 1000,
+        "hdrnUsd": 0.000009618,
+        "loanUsd": 34.34,
+        "vsHexPct": 122,
+        "dump": true
+      }
+    ]
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "id": "auction_keep",
+      "title": "Auction → keep HEX stake",
+      "edge": "extreme",
+      "when": "Any liquidatable/live HSI where HDRN fill << principal",
+      "now": "Best sim ROI keep ~1235629% (0.5 T / 556d loan)"
+    },
+    {
+      "rank": 2,
+      "id": "buy_icsa",
+      "title": "Buy / hold ICSA",
+      "edge": "relative",
+      "when": "ICSA spot << HEX-implied make-HSI (~22x undervalued now)",
+      "now": "Spot $0.0154 vs BE $0.3345"
+    },
+    {
+      "rank": 3,
+      "id": "hold_hex",
+      "title": "Hold existing HEX / HSI",
+      "edge": "avoidance",
+      "when": "ICSA exits destroy value; HDRN mid/cheap so no forced loan",
+      "now": "Do not hexStakeSell into this tape"
+    },
+    {
+      "rank": 4,
+      "id": "mint_hdrn",
+      "title": "Mint HDRN (do not loan)",
+      "edge": "optionality",
+      "when": "Want auction fuel without 90d default risk for dust USD",
+      "now": "Full loan on 10k HEX ≈ $0.034 — not worth collateral risk"
+    },
+    {
+      "rank": 5,
+      "id": "stake_icsa",
+      "title": "Stake ICSA (dual yield)",
+      "edge": "passive",
+      "when": "No actionable auctions; parking ICSA bought cheap",
+      "now": "~16.2% APR sample on 1k ICSA (1-day delta annualized)"
+    },
+    {
+      "rank": 6,
+      "id": "stake_hdrn",
+      "title": "Stake HDRN → ICSA",
+      "edge": "weak / competing",
+      "when": "Burns elevated AND you will not need HDRN for auctions",
+      "now": "Burns ~0; APR from seed dust only — prefer auction inventory"
+    },
+    {
+      "rank": 7,
+      "id": "make_hsi",
+      "title": "Make HSI → sell ICSA",
+      "edge": "NEGATIVE",
+      "when": "Only if ICSA ≳ 22× current spot",
+      "now": "-95.39% on 10k/5555 example"
+    },
+    {
+      "rank": 8,
+      "id": "loan_dump",
+      "title": "Loan HDRN → dump",
+      "edge": "NEGATIVE",
+      "when": "Only if HDRN ≳ 820× spot",
+      "now": "Loan proceeds ~0.12% of HEX cost"
+    }
+  ],
+  "decisionTree": [
+    {
+      "if": "Live/liquidatable auction with fillUsd << principal",
+      "then": "Buy HDRN → win → KEEP stake (never sell to Icosa on this tape)"
+    },
+    {
+      "if": "No auctions, want directional",
+      "then": "Buy ICSA (cheap vs HEX-implied) or accumulate HEX / stake HEX"
+    },
+    {
+      "if": "Own HSI and tempted to exit",
+      "then": "Hold. hexStakeSell is -95% EV. Loan only if you need HDRN for a better auction."
+    },
+    {
+      "if": "Sitting on ICSA, no auctions",
+      "then": "icsaStakeStart — dual ICSA+HDRN yield; min days scale with size"
+    },
+    {
+      "if": "Sitting on HDRN, burns dead, auctions exist",
+      "then": "Do not stake HDRN — keep dry powder for auction bids"
+    },
+    {
+      "if": "ICSA pumps >~22× or HDRN pumps >~820×",
+      "then": "Re-open make-HSI / loan-dump — currently dormant paths"
+    }
+  ]
+}
