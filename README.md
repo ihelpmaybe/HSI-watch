@@ -74,7 +74,7 @@ Publish `dist` to the hub Pages path (or the repo Pages workflow if configured).
 
 - Watchlist and auction cache stay in `localStorage`
 - Network calls send only public addresses / public contract reads
-- No analytics SDK and no project backend
+- No Google/Meta analytics SDK. Optional anonymous session visit count via the ihelpmaybe hub pixel (dedicated visits sheet only).
 
 ## License
 
