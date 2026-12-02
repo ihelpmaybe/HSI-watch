@@ -1,12 +1,44 @@
+import { useState } from 'react'
+import {
+  fetchRemoteVersion,
+  isNewerBuild,
+  localAppBuild,
+  reloadForUpdate,
+} from './appUpdate'
 import { assetUrl } from './assetUrl'
 import { tokenMoney, formatHexBasis } from './format'
 import { AddressesView, AuctionsView, OwnedView } from './dealsUi'
 import { AlphaView } from './alphaUi'
 import { DonateFoot } from './DonateFoot'
+import { AppUpdatePrompt } from './ui/AppUpdatePrompt'
 import { HelpView } from './ui/HelpView'
 import { useHsiWatch } from './useHsiWatch'
 
 export function App() {
+  const [updateNote, setUpdateNote] = useState<string | null>(null)
+  const [updateBusy, setUpdateBusy] = useState(false)
+  const [updateReady, setUpdateReady] = useState(false)
+
+  async function checkAppUpdate() {
+    setUpdateBusy(true)
+    setUpdateNote(null)
+    setUpdateReady(false)
+    try {
+      const remote = await fetchRemoteVersion()
+      const local = localAppBuild()
+      if (isNewerBuild(remote.build, local)) {
+        setUpdateReady(true)
+        setUpdateNote('Newer build ready. Reload to receive it?')
+      } else {
+        setUpdateNote(`You're on the latest (${local}).`)
+      }
+    } catch (error) {
+      setUpdateNote(error instanceof Error ? error.message : 'Check failed.')
+    } finally {
+      setUpdateBusy(false)
+    }
+  }
+
   const {
     view,
     setView,
@@ -185,7 +217,24 @@ export function App() {
             {auctionLoading ? 'Loading…' : 'Refresh'}
           </button>
         ) : null}
+        <button
+          type="button"
+          className="btn"
+          disabled={updateBusy}
+          onClick={() => void checkAppUpdate()}
+        >
+          {updateBusy ? 'Checking…' : 'Check app update'}
+        </button>
+        {updateReady ? (
+          <button type="button" className="btn primary" onClick={reloadForUpdate}>
+            Reload update
+          </button>
+        ) : null}
       </div>
+
+      {updateNote ? <p className="status-line">{updateNote}</p> : null}
+
+      <AppUpdatePrompt productName="HEX HSI Watch" />
 
       {view === 'alpha' ? (
         <AlphaView
