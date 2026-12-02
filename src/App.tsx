@@ -22,8 +22,9 @@ import { tokenMoney, tokenInHex, formatHexBasis, basisRegime } from './format'
 import { AddressesView, AuctionsView, OwnedView } from './dealsUi'
 import { AlphaView } from './alphaUi'
 import { DonateFoot } from './DonateFoot'
+import { HelpView } from './ui/HelpView'
 
-type View = 'alpha' | 'owned' | 'auctions' | 'addresses'
+type View = 'alpha' | 'owned' | 'auctions' | 'addresses' | 'help'
 type ChainFilter = ChainKey | 'both'
 type KindFilter = 'all' | AuctionKind
 type SortMode = 'arb' | 'ending' | 'size'
@@ -315,7 +316,7 @@ export function App() {
         </div>
       </header>
 
-      <nav className="nav nav-4" aria-label="Primary">
+      <nav className="nav nav-5" aria-label="Primary">
         <button
           type="button"
           className={view === 'alpha' ? 'active' : undefined}
@@ -343,6 +344,13 @@ export function App() {
           onClick={() => setView('addresses')}
         >
           Wallets
+        </button>
+        <button
+          type="button"
+          className={view === 'help' ? 'active' : undefined}
+          onClick={() => setView('help')}
+        >
+          Help
         </button>
       </nav>
 
@@ -463,6 +471,8 @@ export function App() {
           onClearDemos={onClearDemos}
         />
       ) : null}
+
+      {view === 'help' ? <HelpView /> : null}
 
       <DonateFoot />
     </div>

@@ -13,8 +13,17 @@ Fair-use HEX brand styling. **Unofficial** — not affiliated with HEX.COM or He
 1. **Owned HSIs** — watchlist → detokenized + tokenized HSIs via Hedron HSIM (`hsiCount` / `hsiLists` / NFT enumeration).
 2. **Auctions** — open Hedron loan liquidations from recent `LoanLiquidateStart` explorer logs (not a full-chain RPC crawl), enriched with live bid + stake basics. Deep links to Hedron / Icosa / explorer.
 3. **Addresses** — add / remove / label public addresses.
+4. **Help** — FAQ, screen guide, and contract breakdown inside the app.
 
 Auctions load **lazily** when you open that tab and cache locally so Owned HSIs stays snappy.
+
+## Help (in the app)
+
+Open **Help** on the live board for:
+
+- What Alpha / Deals / My HSIs / Wallets do
+- FAQ (watch-only, no bidding, localStorage, Brief vs Detail)
+- Contract cards (HEX · eHEX · HDRN · ICSA · HSIM · HSI template · WAATSA · flow) with explorer links
 
 ## Run
 
@@ -25,9 +34,10 @@ npm run dev
 
 ## Smoke path
 
-1. Open **Addresses** (a sample HSI owner is seeded on first launch) or add `0x7Bc305aDd61a819C139FC78852896e6871219750`.
-2. Open **Owned HSIs** → refresh → see HSI cards (principal / shares / days).
-3. Open **Auctions** → board fills from explorer-indexed recent liquidations (seconds, not a multi-minute RPC scan). Bid only on Hedron/Icosa.
+1. Open **Wallets** → **Load demo data** (or add a public address).
+2. Open **My HSIs** → refresh → see HSI cards (principal / shares / days).
+3. Open **Deals** → board fills from explorer-indexed recent liquidations (seconds, not a multi-minute RPC scan). Bid only on Hedron/Icosa.
+4. Open **Help** once to read contracts + FAQ.
 
 ## Use on a phone
 

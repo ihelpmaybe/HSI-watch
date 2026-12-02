@@ -1288,9 +1288,14 @@ input {
   grid-template-columns: repeat(4, 1fr);
 }
 
-.nav.nav-4 button {
-  font-size: 0.78rem;
-  padding: 0.55rem 0.35rem;
+.nav.nav-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.nav.nav-4 button,
+.nav.nav-5 button {
+  font-size: 0.72rem;
+  padding: 0.55rem 0.25rem;
 }
 
 .nav button {
@@ -1321,4 +1326,104 @@ input {
     border-radius: 14px;
     background: var(--panel);
   }
+}
+
+.help-view {
+  max-width: 52rem;
+  margin: 0 0 1.5rem;
+}
+
+.help-view .eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.help-view h1 {
+  margin: 0 0 0.35rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+}
+
+.help-lede {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.help-section {
+  margin: 0 0 1.15rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.help-section h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+}
+
+.help-section p {
+  margin: 0 0 0.55rem;
+  line-height: 1.45;
+}
+
+.help-section ul {
+  margin: 0.35rem 0 0.55rem;
+  padding-left: 1.15rem;
+  line-height: 1.45;
+}
+
+.help-section li {
+  margin: 0.25rem 0;
+}
+
+.help-contracts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+}
+
+.help-contract {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.help-contract-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+.help-contract-head code {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.help-contract p {
+  margin: 0 0 0.35rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.help-contract-meta {
+  font-size: 0.78rem !important;
+}
+
+.help-links {
+  list-style: none;
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.35rem 0.75rem;
 }
