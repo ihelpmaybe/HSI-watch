@@ -10,7 +10,11 @@ import {
 import { estimateCreateHsiArb } from './createHsiArb'
 import { buildOpportunityBoard, PLAY_VERDICT_LABEL, type PlayCard } from './opportunityBoard'
 import { formatShares, compactNumber, perTShareLabel, money } from './format'
-import type { WatchedAddress } from './watchlist'
+import {
+  isDemoWatchAddress,
+  watchlistHasDemos,
+  type WatchedAddress,
+} from './watchlist'
 import { RpcPrefs } from './RpcSettings'
 
 type KindFilter = 'all' | AuctionKind
@@ -114,6 +118,11 @@ function OwnedCard({ row, quiet }: { row: OwnedHsi; quiet?: boolean }) {
           {row.sellVerdict}
         </span>
         <span className="meta">
+          {isDemoWatchAddress(row.owner) ? (
+            <span className="demo-chip" title="Sample public wallet — not yours">
+              Demo
+            </span>
+          ) : null}
           {row.ownerLabel} · {CHAINS[row.chain].short}
         </span>
       </div>
@@ -857,6 +866,7 @@ export function AddressesView({
   onSubmit,
   onRemove,
   onAddSample,
+  onClearDemos,
 }: {
   watchlist: WatchedAddress[]
   addrInput: string
@@ -867,9 +877,24 @@ export function AddressesView({
   onSubmit: (e: FormEvent) => void
   onRemove: (id: string) => void
   onAddSample: () => void
+  onClearDemos: () => void
 }) {
+  const hasDemos = watchlistHasDemos(watchlist)
   return (
     <section>
+      {hasDemos ? (
+        <div className="banner demo-ask" role="status">
+          <p>
+            <strong className="demo-chip">Demo data</strong>
+            Sample public wallet on this list — not yours.
+          </p>
+          <div className="empty-actions">
+            <button type="button" className="btn" onClick={onClearDemos}>
+              Clear demo data
+            </button>
+          </div>
+        </div>
+      ) : null}
       <form className="form" onSubmit={onSubmit}>
         <label>
           Public address
@@ -895,8 +920,13 @@ export function AddressesView({
             Add address
           </button>
           <button type="button" className="btn" onClick={onAddSample}>
-            Add sample HSI owner
+            Load demo data
           </button>
+          {hasDemos ? (
+            <button type="button" className="btn" onClick={onClearDemos}>
+              Clear demo data
+            </button>
+          ) : null}
         </div>
       </form>
 
@@ -905,7 +935,14 @@ export function AddressesView({
         <article className="panel" key={entry.id}>
           <div className="addr-row">
             <div>
-              <strong>{entry.label}</strong>
+              <strong>
+                {isDemoWatchAddress(entry.address) ? (
+                  <span className="demo-chip" title="Sample public wallet — not yours">
+                    Demo
+                  </span>
+                ) : null}
+                {entry.label}
+              </strong>
               <code>{entry.address}</code>
             </div>
             <button type="button" className="btn" onClick={() => onRemove(entry.id)}>

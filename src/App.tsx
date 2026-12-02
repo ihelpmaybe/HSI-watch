@@ -4,9 +4,11 @@ import { type ChainKey } from './hex'
 import { loadQuotesBoth, type QuoteSet } from './quotes'
 import {
   addWatchAddress,
+  clearDemoWatchlist,
   loadWatchlist,
   removeWatchAddress,
   SAMPLE_HSI_OWNER,
+  watchlistHasDemos,
   type WatchedAddress,
 } from './watchlist'
 import { loadOwnedHsis, type OwnedHsi } from './ownedHsi'
@@ -246,13 +248,25 @@ export function App() {
     void refreshOwned(list)
   }
 
+  function onClearDemos() {
+    const next = clearDemoWatchlist(watchlist)
+    setWatchlist(next)
+    setFormError(null)
+    void refreshOwned(next)
+  }
+
+  const hasDemos = watchlistHasDemos(watchlist)
+
   return (
     <div className="app">
       <header className="topbar">
         <img className="brand-mark" src={assetUrl('brand/HEXagon.svg')} alt="" />
         <div className="brand-copy">
           <h1>HEX HSI Watch</h1>
-          <p>Your wallet · what to do · unofficial</p>
+          <p>
+            {hasDemos ? 'Demo data · ' : ''}
+            Your wallet · what to do · unofficial
+          </p>
         </div>
         <div className="topbar-right">
           <div className="price-strip" aria-label={`${menuQuoteChain} spot prices`}>
@@ -446,6 +460,7 @@ export function App() {
           onSubmit={onAddAddress}
           onRemove={onRemove}
           onAddSample={onAddSample}
+          onClearDemos={onClearDemos}
         />
       ) : null}
 

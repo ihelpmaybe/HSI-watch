@@ -10,12 +10,38 @@ export interface WatchedAddress {
 
 const STORAGE_KEY = 'hex-hsi-watch/watchlist/v1'
 
-/** Public sample with known HSIs (also used in HEX Watch). */
+/** Public demo wallet with known HSIs (same address used in HEX Watch). */
 export const SAMPLE_HSI_OWNER: WatchedAddress = {
   id: 'sample-hsi-owner',
   address: '0x7Bc305aDd61a819C139FC78852896e6871219750',
-  label: 'Sample HSI owner',
+  label: 'Demo · HSI owner',
   createdAt: '2024-01-01T00:00:00.000Z',
+}
+
+const DEMO_ADDRESSES = new Set([SAMPLE_HSI_OWNER.address.toLowerCase()])
+
+export function isDemoWatchAddress(address: string): boolean {
+  try {
+    return DEMO_ADDRESSES.has(getAddress(address).toLowerCase())
+  } catch {
+    return DEMO_ADDRESSES.has(address.toLowerCase())
+  }
+}
+
+export function watchlistHasDemos(list: WatchedAddress[]): boolean {
+  return list.some((e) => isDemoWatchAddress(e.address))
+}
+
+export function clearDemoWatchlist(list: WatchedAddress[]): WatchedAddress[] {
+  const next = list.filter((e) => !isDemoWatchAddress(e.address))
+  saveWatchlist(next)
+  return next
+}
+
+function demoLabelFor(address: Address, label: string): string {
+  if (!isDemoWatchAddress(address)) return label
+  const stripped = label.replace(/^(sample|demo)\s*[·.•\-–—]?\s*/i, '').trim()
+  return `Demo · ${stripped || 'HSI owner'}`
 }
 
 export function loadWatchlist(): WatchedAddress[] {
@@ -26,12 +52,16 @@ export function loadWatchlist(): WatchedAddress[] {
     if (!Array.isArray(parsed)) return []
     return parsed
       .filter((item) => item && isValidAddress(String(item.address)))
-      .map((item) => ({
-        id: String(item.id || crypto.randomUUID()),
-        address: getAddress(item.address),
-        label: String(item.label || shortAddress(item.address)),
-        createdAt: String(item.createdAt || new Date().toISOString()),
-      }))
+      .map((item) => {
+        const address = getAddress(item.address)
+        const label = String(item.label || shortAddress(address))
+        return {
+          id: String(item.id || crypto.randomUUID()),
+          address,
+          label: demoLabelFor(address, label),
+          createdAt: String(item.createdAt || new Date().toISOString()),
+        }
+      })
   } catch {
     return []
   }

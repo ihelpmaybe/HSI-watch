@@ -250,7 +250,7 @@ export function AlphaView({
             <>
               {' '}
               <button type="button" className="text-btn" onClick={onUseSample}>
-                Try sample wallet
+                Load demo data
               </button>
             </>
           ) : null}
