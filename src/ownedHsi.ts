@@ -175,7 +175,7 @@ async function readStake(
       launchBonus: share?.launchBonus ?? 0,
       bidFillUsd: principalUsdNum,
     })
-    // For owned: "cost" of keeping is opportunity — compare principal vs ICSA exit
+    // Sell edge = ICSA exit USD minus HEX principal USD.
     const sellEdge =
       exit.icsaExitUsdNum != null && principalUsdNum != null
         ? exit.icsaExitUsdNum - principalUsdNum

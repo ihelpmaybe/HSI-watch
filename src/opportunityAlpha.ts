@@ -167,7 +167,7 @@ function stakeAdvice(row: OwnedHsi, market: MarketSnap): StakeAdvice {
   }
 }
 
-/** Tape + your HSIs → ranked moves. No flowchart. */
+/** Rank auction + owned rows into alpha moves. */
 export function buildAlphaBoard(
   quotes: QuoteSet,
   auctionRows: AuctionRow[],

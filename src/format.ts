@@ -96,8 +96,7 @@ export function basisRegime(
   icsaPerHex: number | null,
   hdrnPerHex: number | null,
 ): { label: string; tone: 'exit' | 'hold' | 'mixed' | 'none' } {
-  // Soft anchors from recent Pulse markets (~5–6 HEX/ICSA, ~3.5e-6 HEX/HDRN).
-  // Not hard signals — just a strip hint when both legs lean the same way.
+  // Anchors ~5–6 HEX/ICSA and ~3.5e-6 HEX/HDRN for the price strip hint.
   const icsaRich = icsaPerHex != null && icsaPerHex >= 6.5
   const icsaCheap = icsaPerHex != null && icsaPerHex <= 4.5
   const hdrnRich = hdrnPerHex != null && hdrnPerHex >= 4.2e-6
@@ -143,7 +142,7 @@ export function vsPrincipalPct(bidUsd: number | null, principalUsd: number | nul
 export function formatVsPrincipal(pct: number | null): string {
   if (pct == null || !Number.isFinite(pct)) return '—'
   const abs = Math.abs(pct)
-  // Near-total "discount" is usually tiny bid vs big stake — don't say "100% cheaper"
+  // Extreme % usually means tiny bid vs large principal.
   if (abs >= 99.5) {
     return pct < 0 ? 'tiny vs this' : 'huge vs this'
   }

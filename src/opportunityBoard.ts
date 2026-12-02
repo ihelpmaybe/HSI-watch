@@ -5,7 +5,7 @@ import type { QuoteSet } from './quotes'
 
 export type PlayId = 'buy_icsa' | 'hunt_auctions' | 'make_hsi' | 'wait'
 
-/** Stance for hunters — displayed as plain labels, not commands. */
+/** Play stance labels for the opportunity board. */
 export type PlayVerdict = 'good' | 'watch' | 'pass'
 
 export const PLAY_VERDICT_LABEL: Record<PlayVerdict, string> = {
@@ -34,7 +34,7 @@ export interface OpportunityBoard {
   headline: string
 }
 
-/** Cash-out under $25 is dust. A multi-year lock is not a spot HEX buy. */
+/** Filters: ignore sub-$25 exits; skip long locks as spot substitutes. */
 const MIN_CASH_EDGE = 25
 
 function longLock(row: AuctionRow): boolean {
@@ -148,7 +148,7 @@ export function buildOpportunityBoard(
   }
 
   const plays = [buyIcosa, huntAuctions, makeHsi, wait]
-  // Ensure exactly one primary when possible
+  // Keep a single primary play when possible.
   const primaries = plays.filter((p) => p.primary)
   if (primaries.length === 0) {
     const watch = plays.find((p) => p.verdict === 'watch')

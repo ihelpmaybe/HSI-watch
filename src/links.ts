@@ -1,7 +1,7 @@
 import { formatUnits } from 'viem'
 import { HDRN_ADDRESS, type ChainKey } from './hex'
 
-/** Best-effort deep links — Hedron/Icosa SPAs don't expose stable per-HSI routes. */
+/** Best-effort Hedron / Icosa / explorer links (no stable per-HSI deep routes). */
 export function auctionLinks(
   chain: ChainKey,
   kind: 'live' | 'liquidatable' | 'upcoming',

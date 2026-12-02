@@ -43,9 +43,7 @@ export const WAATSA_ABI = waatsaAbiJson as Abi
 /** Per-instance HSI clone ABI (from Hedron HEXStakeInstance interface/source). */
 export const HSI_ABI = hsiAbiJson as Abi
 
-/** @deprecated alias — prefer HDRN_ABI */
 export const HEDRON_ABI = HDRN_ABI
-/** @deprecated alias — prefer ICSA_ABI */
 export const ICOSA_ABI = ICSA_ABI
 
 export const LOAN_PAYMENT_WINDOW = 30
