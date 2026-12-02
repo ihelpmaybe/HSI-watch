@@ -29,12 +29,12 @@ npm run dev
 2. Open **Owned HSIs** → refresh → see HSI cards (principal / shares / days).
 3. Open **Auctions** → board fills from explorer-indexed recent liquidations (seconds, not a multi-minute RPC scan). Bid only on Hedron/Icosa.
 
-## Install on phone (PWA)
+## Use on a phone
 
-Hosted on **GitHub Pages** after you publish the repo:
+Open the live page in Chrome (or another browser):  
+`https://ihelpmaybe.github.io/HSI-watch/`
 
-1. Open the Pages URL in Chrome.
-2. Menu → **Install app** / **Add to Home screen**.
+Do **not** use Install app / Add to Home screen. This is a normal web page — no installable web app, no service-worker update channel.
 
 Local production preview:
 
@@ -45,19 +45,17 @@ npm run preview
 
 ## Deploy
 
-GitHub Pages serves the `gh-pages` branch at `https://ihelpmaybe.github.io/HSI-watch/`.
-
-Build with the project path, then publish `dist`:
+Live hub face: `https://ihelpmaybe.github.io/HSI-watch/`.
 
 ```bash
 BASE_PATH=/HSI-watch/ npm run build
 ```
 
-`.github/workflows/pages.yml` is the Actions version of that build. This machine’s GitHub login cannot upload workflow files, so the live site is the built branch.
+Publish `dist` to the hub Pages path (or the repo Pages workflow if configured).
 
 ## Stack
 
-- React + Vite + TypeScript + PWA (`vite-plugin-pwa`)
+- React + Vite + TypeScript
 - [viem](https://viem.sh) read-only JSON-RPC
 - Hedron HSIM `0x8BD3d1472A656e312E94fB1BbdD599B8C51D18e3`
 - Hedron (HDRN) `0x3819f64f282bf135d62168C1e513280dAF905e06`

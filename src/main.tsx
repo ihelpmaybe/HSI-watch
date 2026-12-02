@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
-import { registerPromptedSw } from './pwaUpdate'
+import { clearServiceWorkers } from './clearServiceWorkers'
 import './styles.css'
 
-registerPromptedSw()
+void clearServiceWorkers()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
