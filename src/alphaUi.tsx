@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import type { AuctionRow } from './auctions'
 import type { QuoteSet } from './quotes'
 import type { OwnedHsi } from './ownedHsi'
+import { isLongLock } from './dealLanes'
 import { buildAlphaBoard, type AlphaMove, type StakeAdvice } from './opportunityAlpha'
 import { compactNumber, formatShares } from './format'
 
@@ -285,6 +286,8 @@ export function AlphaView({
       </div>
 
       {board.focusedAuction &&
+      !isLongLock(board.focusedAuction) &&
+      (board.focusedAuction.arbEdgeUsdNum ?? 0) >= 1 &&
       !board.moves.some((m) => m.id === 'auction' || m.id === 'auction-lock' || m.id === 'auction-wait') ? (
         <div className="alpha-section">
           <h3 className="alpha-section-h">Auction</h3>

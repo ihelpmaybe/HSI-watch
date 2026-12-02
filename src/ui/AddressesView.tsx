@@ -104,6 +104,10 @@ export function AddressesView({
       <p className="status-line">
         Watchlist stays in this device&apos;s localStorage. No keys, no wallet connect.
       </p>
+      <p className="status-line rpc-jump-hint">
+        Flaky public RPC? <a href="#rpc-prefs">Add your own below</a> — tried first on the next
+        refresh.
+      </p>
       <RpcPrefs />
     </section>
   )

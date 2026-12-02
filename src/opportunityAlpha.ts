@@ -1,5 +1,6 @@
 import type { AuctionRow } from './auctions'
 import { estimateCreateHsiArb } from './createHsiArb'
+import { DUST_EDGE, isLongLock, MIN_CASH_EDGE } from './dealLanes'
 import { compactNumber, formatHexBasis, money, tokenInHex } from './format'
 import type { OwnedHsi } from './ownedHsi'
 import type { QuoteSet } from './quotes'
@@ -77,16 +78,6 @@ function hexDiscount(row: AuctionRow): number | null {
   return Number.isFinite(gap) ? gap : null
 }
 
-function isLongLock(row: AuctionRow): boolean {
-  const principal = row.principalUsdNum
-  const exitUsd = row.icsaExitUsdNum
-  return (
-    (row.daysRemaining ?? 0) > 730 &&
-    principal != null &&
-    (exitUsd == null || exitUsd < principal * 0.5)
-  )
-}
-
 function bestAuction(rows: AuctionRow[]): AuctionRow | null {
   const ranked = rows.filter((r) => r.arbEdgeUsdNum != null || hexDiscount(r) != null)
   const actionable = ranked.filter((r) => r.kind === 'live' || r.kind === 'liquidatable')
@@ -102,6 +93,25 @@ function bestAuction(rows: AuctionRow[]): AuctionRow | null {
     if (score > bestScore) {
       best = r
       bestScore = score
+    }
+  }
+  return best
+}
+
+function bestClockAuction(rows: AuctionRow[]): AuctionRow | null {
+  let best: AuctionRow | null = null
+  for (const r of rows) {
+    if (r.kind !== 'upcoming') continue
+    const edge = r.arbEdgeUsdNum ?? 0
+    if (edge < DUST_EDGE) continue
+    if (isLongLock(r)) continue
+    if (
+      !best ||
+      (r.daysUntilLiquidatable ?? 9999) < (best.daysUntilLiquidatable ?? 9999) ||
+      ((r.daysUntilLiquidatable ?? 9999) === (best.daysUntilLiquidatable ?? 9999) &&
+        edge > (best.arbEdgeUsdNum ?? 0))
+    ) {
+      best = r
     }
   }
   return best
@@ -220,22 +230,20 @@ export function buildAlphaBoard(
     })
 
   const focused = bestAuction(auctionRows)
+  const clock = bestClockAuction(auctionRows)
   const bestEdge = focused?.arbEdgeUsdNum ?? null
   const hexGap = focused ? hexDiscount(focused) : null
-  const principal = focused?.principalUsdNum ?? null
-  const exitUsd = focused?.icsaExitUsdNum ?? null
-  const longLock =
-    Boolean(focused) &&
-    (focused?.daysRemaining ?? 0) > 730 &&
-    principal != null &&
-    (exitUsd == null || exitUsd < principal * 0.5)
+  const longLock = Boolean(focused && isLongLock(focused))
   const auctionActionable = Boolean(
     focused &&
       !longLock &&
       (focused.kind === 'live' || focused.kind === 'liquidatable') &&
-      ((hexGap ?? 0) >= 25 || (bestEdge ?? 0) >= 25),
+      ((hexGap ?? 0) >= MIN_CASH_EDGE || (bestEdge ?? 0) >= MIN_CASH_EDGE),
   )
-  const paper = Boolean(focused?.kind === 'upcoming' && (bestEdge ?? 0) >= 25)
+  const paper = Boolean(
+    (focused?.kind === 'upcoming' && (bestEdge ?? 0) >= MIN_CASH_EDGE) ||
+      (clock && (clock.arbEdgeUsdNum ?? 0) >= MIN_CASH_EDGE),
+  )
 
   const moves: AlphaMove[] = []
   let rank = 1
@@ -295,15 +303,43 @@ export function buildAlphaBoard(
       ctaHref: '#deals',
       meta: focused.urgencyLabel || focused.kind,
     })
-  } else if (paper && focused && bestEdge != null) {
+  } else if (paper) {
+    const clockRow = clock ?? (focused?.kind === 'upcoming' ? focused : null)
+    const edge = clockRow?.arbEdgeUsdNum ?? bestEdge
+    if (clockRow && edge != null) {
+      const days = clockRow.daysUntilLiquidatable
+      moves.push({
+        id: 'auction-wait',
+        rank: rank++,
+        tone: 'wait',
+        title:
+          days != null
+            ? `Clock · ${money(edge)} in ${days}d`
+            : `Paper auction ${money(edge)} — wait`,
+        reason: `${clockRow.urgencyLabel || 'Not liquidatable yet'}. ${market.hdrnLine} Don’t burn HDRN early.`,
+        ctaLabel: 'Watch on Deals',
+        ctaHref: '#deals',
+        meta: days != null ? `ready in ${days}d` : clockRow.kind,
+      })
+    }
+  }
+
+  // Always surface HDRN basis as context when no richer go/wait already cited it.
+  if (!moves.some((m) => m.id === 'auction-wait' || m.id === 'auction') && moves.length < 3) {
     moves.push({
-      id: 'auction-wait',
+      id: 'hdrn-basis',
       rank: rank++,
-      tone: 'wait',
-      title: `Paper auction ${money(bestEdge)} — wait`,
-      reason: `${focused.urgencyLabel || 'Not ready yet'}. Don’t burn HDRN early.`,
-      ctaLabel: 'Watch on Deals',
+      tone: market.hdrn === 'cheap' || market.hdrn === 'rich' ? 'wait' : 'hold',
+      title:
+        market.hdrn === 'cheap'
+          ? 'HDRN cheap vs HEX'
+          : market.hdrn === 'rich'
+            ? 'HDRN rich vs HEX'
+            : 'HDRN mid vs HEX',
+      reason: market.hdrnLine,
+      ctaLabel: 'Open Deals',
       ctaHref: '#deals',
+      meta: market.quoteChain,
     })
   }
 
@@ -368,7 +404,7 @@ export function buildAlphaBoard(
   return {
     market,
     summary,
-    moves: moves.sort((a, b) => a.rank - b.rank),
+    moves: moves.sort((a, b) => a.rank - b.rank).slice(0, 3),
     stakes,
     focusedAuction: focused,
     auctionActionable,

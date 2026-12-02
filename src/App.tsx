@@ -1,43 +1,16 @@
 import { useState } from 'react'
-import {
-  fetchRemoteVersion,
-  isNewerBuild,
-  localAppBuild,
-  reloadForUpdate,
-} from './appUpdate'
-import { assetUrl } from './assetUrl'
+import { BrandLogo } from './BrandLogo'
 import { tokenMoney, formatHexBasis } from './format'
 import { AddressesView, AuctionsView, OwnedView } from './dealsUi'
 import { AlphaView } from './alphaUi'
 import { DonateFoot } from './DonateFoot'
-import { AppUpdatePrompt } from './ui/AppUpdatePrompt'
+import { AppDrawer } from './ui/AppDrawer'
+import { HexBackdrop } from './ui/HexChrome'
 import { HelpView } from './ui/HelpView'
 import { useHsiWatch } from './useHsiWatch'
 
 export function App() {
-  const [updateNote, setUpdateNote] = useState<string | null>(null)
-  const [updateBusy, setUpdateBusy] = useState(false)
-  const [updateReady, setUpdateReady] = useState(false)
-
-  async function checkAppUpdate() {
-    setUpdateBusy(true)
-    setUpdateNote(null)
-    setUpdateReady(false)
-    try {
-      const remote = await fetchRemoteVersion()
-      const local = localAppBuild()
-      if (isNewerBuild(remote.build, local)) {
-        setUpdateReady(true)
-        setUpdateNote('Newer build ready. Reload to receive it?')
-      } else {
-        setUpdateNote(`You're on the latest (${local}).`)
-      }
-    } catch (error) {
-      setUpdateNote(error instanceof Error ? error.message : 'Check failed.')
-    } finally {
-      setUpdateBusy(false)
-    }
-  }
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   const {
     view,
@@ -48,6 +21,9 @@ export function App() {
     setKindFilter,
     sortMode,
     setSortMode,
+    showLockedDust,
+    setShowLockedDust,
+    buriedAuctionCount,
     watchlist,
     addrInput,
     setAddrInput,
@@ -82,10 +58,45 @@ export function App() {
     onAlphaUseSample,
   } = useHsiWatch()
 
+  function go(next: typeof view) {
+    setView(next)
+    setDrawerOpen(false)
+  }
+
   return (
     <div className="app">
+      <HexBackdrop />
       <header className="topbar">
-        <img className="brand-mark" src={assetUrl('brand/HEXagon.svg')} alt="" />
+        <button
+          type="button"
+          className={`menu-btn${drawerOpen ? ' is-open' : ''}`}
+          aria-label="Menu"
+          aria-expanded={drawerOpen}
+          aria-controls="app-drawer"
+          onClick={() => setDrawerOpen(true)}
+        >
+          <svg className="menu-btn-hex" viewBox="0 0 44 38" aria-hidden="true">
+            <defs>
+              <linearGradient id="menu-hex-grad" x1="12%" y1="8%" x2="88%" y2="92%">
+                <stop offset="0%" stopColor="#FE01FA" />
+                <stop offset="32%" stopColor="#FF0F6F" />
+                <stop offset="52%" stopColor="#FF3D3D" />
+                <stop offset="71%" stopColor="#FF851F" />
+                <stop offset="100%" stopColor="#FFDB01" />
+              </linearGradient>
+            </defs>
+            <polygon
+              className="menu-btn-face"
+              points="13,3.5 31,3.5 40,19 31,34.5 13,34.5 4,19"
+            />
+            <g className="menu-btn-lines">
+              <rect className="menu-btn-line top" x="15" y="13.5" width="14" height="2" rx="1" />
+              <rect className="menu-btn-line mid" x="15" y="18" width="14" height="2" rx="1" />
+              <rect className="menu-btn-line bot" x="15" y="22.5" width="14" height="2" rx="1" />
+            </g>
+          </svg>
+        </button>
+        <BrandLogo className="brand-logo" />
         <div className="brand-copy">
           <h1>HEX HSI Watch</h1>
           <p>
@@ -139,6 +150,13 @@ export function App() {
           </div>
         </div>
       </header>
+
+      <AppDrawer
+        open={drawerOpen}
+        view={view}
+        onClose={() => setDrawerOpen(false)}
+        onGo={go}
+      />
 
       <nav className="nav nav-5" aria-label="Primary">
         <button
@@ -217,24 +235,7 @@ export function App() {
             {auctionLoading ? 'Loading…' : 'Refresh'}
           </button>
         ) : null}
-        <button
-          type="button"
-          className="btn"
-          disabled={updateBusy}
-          onClick={() => void checkAppUpdate()}
-        >
-          {updateBusy ? 'Checking…' : 'Check app update'}
-        </button>
-        {updateReady ? (
-          <button type="button" className="btn primary" onClick={reloadForUpdate}>
-            Reload update
-          </button>
-        ) : null}
       </div>
-
-      {updateNote ? <p className="status-line">{updateNote}</p> : null}
-
-      <AppUpdatePrompt productName="HEX HSI Watch" />
 
       {view === 'alpha' ? (
         <AlphaView
@@ -274,10 +275,13 @@ export function App() {
           partial={auctionPartial}
           kindFilter={kindFilter}
           sortMode={sortMode}
+          showLockedDust={showLockedDust}
+          buriedCount={buriedAuctionCount}
           quotes={menuQuotes}
           chainLabel={menuQuoteChain}
           onKindFilter={setKindFilter}
           onSortMode={setSortMode}
+          onShowLockedDust={setShowLockedDust}
           onRefresh={() => void refreshAuctions(true)}
         />
       ) : null}

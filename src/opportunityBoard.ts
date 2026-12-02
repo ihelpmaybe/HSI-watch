@@ -1,5 +1,6 @@
 import type { AuctionRow } from './auctions'
 import { estimateCreateHsiArb, type CreateHsiArbEstimate } from './createHsiArb'
+import { isLongLock, MIN_CASH_EDGE } from './dealLanes'
 import { money } from './format'
 import type { QuoteSet } from './quotes'
 
@@ -34,19 +35,6 @@ export interface OpportunityBoard {
   headline: string
 }
 
-/** Filters: ignore sub-$25 exits; skip long locks as spot substitutes. */
-const MIN_CASH_EDGE = 25
-
-function longLock(row: AuctionRow): boolean {
-  const principal = row.principalUsdNum
-  const exitUsd = row.icsaExitUsdNum
-  return (
-    (row.daysRemaining ?? 0) > 730 &&
-    principal != null &&
-    (exitUsd == null || exitUsd < principal * 0.5)
-  )
-}
-
 function bestAuctionRow(rows: AuctionRow[]): AuctionRow | null {
   let best: AuctionRow | null = null
   for (const r of rows) {
@@ -76,7 +64,7 @@ export function buildOpportunityBoard(
     bestAuction &&
     (bestAuction.kind === 'live' || bestAuction.kind === 'liquidatable') &&
     (bestEdgeUsd ?? 0) >= MIN_CASH_EDGE &&
-    !longLock(bestAuction)
+    !isLongLock(bestAuction)
   const dustCash =
     bestAuction &&
     (bestAuction.kind === 'live' || bestAuction.kind === 'liquidatable') &&
@@ -106,7 +94,7 @@ export function buildOpportunityBoard(
     summary: huntEdge
       ? `Best live/ready cash-out ~${bestEdgeLabel} (Hedron fill vs ICSA exit).`
       : dustCash
-        ? `Best cash-out is only ~${bestEdgeLabel}${bestAuction && longLock(bestAuction) ? ` and the HEX is locked ${bestAuction.daysRemaining}d` : ''}. Not a bid.`
+        ? `Best cash-out is only ~${bestEdgeLabel}${bestAuction && isLongLock(bestAuction) ? ` and the HEX is locked ${bestAuction.daysRemaining}d` : ''}. Not a bid.`
         : hasUpcomingEdge
           ? `Best paper edge ~${bestEdgeLabel} — not liquidatable yet (${bestAuction?.urgencyLabel ?? 'soon'}).`
           : 'No positive auction edges loaded.',

@@ -38,8 +38,8 @@ export function RpcPrefs() {
   }
 
   return (
-    <section className="rpc-prefs" aria-label="RPC endpoints">
-      <h2>RPCs</h2>
+    <section id="rpc-prefs" className="rpc-prefs" aria-label="RPC endpoints">
+      <h2>Custom RPCs</h2>
       <p className="rpc-hint">
         Yours are tried first on the next refresh. Public RPCs stay as backup. Reads only — no wallet.
       </p>

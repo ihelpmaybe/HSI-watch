@@ -17,6 +17,7 @@ import {
   type AuctionKind,
   type AuctionRow,
 } from './auctions'
+import { dealRank, inDefaultDealLane } from './dealLanes'
 import { tokenInHex, basisRegime } from './format'
 
 export type View = 'alpha' | 'owned' | 'auctions' | 'addresses' | 'help'
@@ -26,20 +27,22 @@ export type SortMode = 'arb' | 'ending' | 'size'
 export type DepthMode = 'noob' | 'advanced'
 
 const DEPTH_KEY = 'hex-hsi-watch/depth/v1'
+const LOCKED_DUST_KEY = 'hex-hsi-watch/show-locked-dust/v1'
 
-function dealRank(row: AuctionRow): number {
-  const principal = row.principalUsdNum
-  const exitUsd = row.icsaExitUsdNum
-  const locked =
-    (row.daysRemaining ?? 0) > 730 &&
-    principal != null &&
-    (exitUsd == null || exitUsd < principal * 0.5)
-  const edge = row.arbEdgeUsdNum ?? -1e12
-  const live = row.kind === 'live' || row.kind === 'liquidatable'
-  if (live && !locked && edge >= 25) return 1_000_000 + edge
-  if (live && !locked) return 100_000 + edge
-  if (row.kind === 'upcoming') return edge - 1_000_000
-  return edge
+function loadShowLockedDust(): boolean {
+  try {
+    return localStorage.getItem(LOCKED_DUST_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function saveShowLockedDust(on: boolean) {
+  try {
+    localStorage.setItem(LOCKED_DUST_KEY, on ? '1' : '0')
+  } catch {
+    /* ignore */
+  }
 }
 
 function loadDepth(): DepthMode {
@@ -86,7 +89,13 @@ export function useHsiWatch() {
   const [chainFilter, setChainFilter] = useState<ChainFilter>('pulsechain')
   const [kindFilter, setKindFilter] = useState<KindFilter>('all')
   const [sortMode, setSortMode] = useState<SortMode>('arb')
+  const [showLockedDust, setShowLockedDustState] = useState(() => loadShowLockedDust())
   const [watchlist, setWatchlist] = useState<WatchedAddress[]>(() => loadWatchlist())
+
+  function setShowLockedDust(on: boolean) {
+    setShowLockedDustState(on)
+    saveShowLockedDust(on)
+  }
   const [quotes, setQuotes] = useState(emptyQuotes)
   const [owned, setOwned] = useState<OwnedHsi[]>([])
   const [ownedErrors, setOwnedErrors] = useState<string[]>([])
@@ -127,6 +136,7 @@ export function useHsiWatch() {
     let rows =
       chainFilter === 'both' ? auctions : auctions.filter((r) => r.chain === chainFilter)
     if (kindFilter !== 'all') rows = rows.filter((r) => r.kind === kindFilter)
+    if (!showLockedDust) rows = rows.filter(inDefaultDealLane)
     const sorted = [...rows]
     sorted.sort((a, b) => {
       if (sortMode === 'ending') {
@@ -146,7 +156,14 @@ export function useHsiWatch() {
       return dealRank(b) - dealRank(a)
     })
     return sorted
-  }, [auctions, chainFilter, kindFilter, sortMode])
+  }, [auctions, chainFilter, kindFilter, sortMode, showLockedDust])
+
+  const buriedAuctionCount = useMemo(() => {
+    let rows =
+      chainFilter === 'both' ? auctions : auctions.filter((r) => r.chain === chainFilter)
+    if (kindFilter !== 'all') rows = rows.filter((r) => r.kind === kindFilter)
+    return rows.filter((r) => !inDefaultDealLane(r)).length
+  }, [auctions, chainFilter, kindFilter])
 
   const menuQuotes = chainFilter === 'ethereum' ? quotes.ethereum : quotes.pulsechain
   const menuQuoteChain = chainFilter === 'ethereum' ? 'ETH' : 'PLS'
@@ -279,6 +296,9 @@ export function useHsiWatch() {
     setKindFilter,
     sortMode,
     setSortMode,
+    showLockedDust,
+    setShowLockedDust,
+    buriedAuctionCount,
     watchlist,
     addrInput,
     setAddrInput,

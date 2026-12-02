@@ -3,6 +3,12 @@ import {
   formatAuctionCountdown,
   type AuctionRow,
 } from '../auctions'
+import {
+  dealLane,
+  laneLabel,
+  lockAdjustedLabel,
+  MIN_CASH_EDGE,
+} from '../dealLanes'
 import { formatShares, compactNumber, money, perTShareLabel } from '../format'
 
 function sameDeal(a: AuctionRow, b: AuctionRow): boolean {
@@ -44,13 +50,9 @@ export function AuctionCard({
 }) {
   const [open, setOpen] = useState(false)
   const edge = row.arbEdgeUsdNum
-  const principal = row.principalUsdNum
-  const exitUsd = row.icsaExitUsdNum
-  const locked =
-    (row.daysRemaining ?? 0) > 730 &&
-    principal != null &&
-    (exitUsd == null || exitUsd < principal * 0.5)
-  const good = edge != null && edge >= 25 && !locked
+  const lane = dealLane(row)
+  const locked = lane === 'locked'
+  const good = edge != null && edge >= MIN_CASH_EDGE && lane === 'cash'
   const tiny = edge != null && edge > 0.05 && !good
   const bad = edge != null && edge < -0.05
   const dealClass = good ? 'discount' : bad ? 'premium' : 'par'
@@ -62,6 +64,9 @@ export function AuctionCard({
       ? row.bidFillUsdNum / hexUsd
       : null
   const bidHexLabel = bidHexNum != null ? `${compactNumber(bidHexNum, 2)} HEX` : '—'
+  const stakeHex = row.stakedHexNum || Number(row.stakedHex) || 0
+  const bidPct =
+    bidHexNum != null && stakeHex > 0 ? (100 * bidHexNum) / stakeHex : null
   const entryHexPerT = perTShareLabel(bidHexNum, row.shares, 'HEX/T', 4)
   const stakeHexPerT = perTShareLabel(
     row.stakedHexNum || Number(row.stakedHex) || null,
@@ -69,6 +74,16 @@ export function AuctionCard({
     'HEX/T',
     2,
   )
+  const laneHint =
+    lane === 'cash'
+      ? 'Cash out now'
+      : lane === 'locked'
+        ? 'Locked HEX — not cash'
+        : lane === 'dust'
+          ? 'Dust edge'
+          : lane === 'clock'
+            ? 'Clock — not buyable yet'
+            : 'Other'
 
   const status =
     row.kind === 'live'
@@ -81,36 +96,39 @@ export function AuctionCard({
           }
 
   const verdict =
-    row.kind === 'upcoming'
-      ? good
-        ? `If ready today · ~${row.arbEdgeUsd}`
-        : 'Check back later'
+    lane === 'clock'
+      ? row.daysUntilLiquidatable != null
+        ? `${row.arbEdgeUsd} in ${row.daysUntilLiquidatable}d`
+        : `Paper · ${row.arbEdgeUsd}`
       : locked
-        ? `Locked ${row.daysRemaining}d · cash-out ${row.arbEdgeUsd}`
+        ? `Locked ${row.daysRemaining}d · ${lockAdjustedLabel(row)}`
         : good
           ? `Looks good · ${row.arbEdgeUsd}`
-          : tiny
+          : tiny || lane === 'dust'
             ? `Too small · ${row.arbEdgeUsd}`
             : bad
               ? `Looks weak · ${row.arbEdgeUsd}`
               : 'About even'
 
-  const pass = locked || (tiny && row.kind !== 'upcoming')
+  const pass = locked || lane === 'dust' || (tiny && row.kind !== 'upcoming')
   const nextStep =
-    row.kind === 'upcoming'
+    lane === 'clock'
       ? `Paper only — not buyable yet. ${status.hint}.`
       : pass
-        ? 'Pass. Cash-out is too small for how long the HEX stays locked.'
+        ? locked
+          ? 'Pass for cash. HEX stays locked for years — edge per year is tiny.'
+          : 'Pass. Cash-out edge is dust.'
         : row.kind === 'liquidatable'
           ? 'Buy Hedron → start auction → win → cash out or keep HEX.'
           : 'Buy Hedron to beat the bid → bid → claim → cash out or keep HEX.'
 
   return (
-    <article className={`panel deal compact-deal ${dealClass} kind-${row.kind}`}>
+    <article className={`panel deal compact-deal ${dealClass} kind-${row.kind} lane-${lane}`}>
       <div className="deal-status">
+        <span className={`status-pill lane-${lane}`}>{laneLabel(lane)}</span>
         <span className={`status-pill ${row.kind}`}>{status.label}</span>
         <span className="meta">
-          Auction cash-out · {status.hint}
+          {laneHint} · {status.hint}
         </span>
       </div>
 
@@ -133,6 +151,8 @@ export function AuctionCard({
           {tLabel} T-Shares
           {row.usdPerTShare !== '—' ? ` · ${row.usdPerTShare}/T` : ''}
           {bidHexNum != null ? ` · bid ≈ ${bidHexLabel}` : ''}
+          {lane === 'cash' && bidPct != null ? ` · ${bidPct.toFixed(2)}% of stake HEX` : ''}
+          {lane === 'locked' || lane === 'cash' ? ` · ${lockAdjustedLabel(row)}` : ''}
         </p>
 
         <div className="compare">

@@ -174,10 +174,13 @@ export function AuctionsView({
   partial,
   kindFilter,
   sortMode,
+  showLockedDust,
+  buriedCount,
   quotes,
   chainLabel,
   onKindFilter,
   onSortMode,
+  onShowLockedDust,
   onRefresh,
 }: {
   rows: AuctionRow[]
@@ -187,10 +190,13 @@ export function AuctionsView({
   partial: boolean
   kindFilter: KindFilter
   sortMode: SortMode
+  showLockedDust: boolean
+  buriedCount: number
   quotes: QuoteSet
   chainLabel: string
   onKindFilter: (v: KindFilter) => void
   onSortMode: (v: SortMode) => void
+  onShowLockedDust: (on: boolean) => void
   onRefresh: () => void
 }) {
   const [nowMs, setNowMs] = useState(() => Date.now())
@@ -214,7 +220,9 @@ export function AuctionsView({
         {loading
           ? 'Loading auction deals…'
           : savedAt
-            ? `Auctions: ${liquidatable.length} ready · ${live.length} bidding · ${upcoming.length} soon · ${ago}${partial ? ' · partial' : ''}`
+            ? `Cash lane · ${liquidatable.length} ready · ${live.length} bidding · ${upcoming.length} clock · ${ago}${partial ? ' · partial' : ''}${
+                !showLockedDust && buriedCount > 0 ? ` · ${buriedCount} locked/dust hidden` : ''
+              }`
             : 'Refresh to load auction deals.'}
       </p>
 
@@ -225,7 +233,7 @@ export function AuctionsView({
               ['all', 'Everything'],
               ['liquidatable', 'I can buy'],
               ['live', 'I can bid'],
-              ['upcoming', 'Not yet'],
+              ['upcoming', 'Clock'],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -256,6 +264,17 @@ export function AuctionsView({
             </button>
           ))}
         </div>
+        <div className="chip-row" role="group" aria-label="Locked and dust">
+          <button
+            type="button"
+            className={`chip${showLockedDust ? ' active' : ''}`}
+            onClick={() => onShowLockedDust(!showLockedDust)}
+          >
+            {showLockedDust
+              ? 'Locked/dust: on'
+              : `Show locked/dust${buriedCount ? ` (${buriedCount})` : ''}`}
+          </button>
+        </div>
       </div>
 
       {errors.length > 0 ? (
@@ -270,9 +289,11 @@ export function AuctionsView({
       ) : null}
       {!loading && rows.length === 0 ? (
         <p className="empty">
-          {kindFilter === 'all'
-            ? 'No auctions on this chain yet. Hit Refresh, or switch the chain chip.'
-            : 'Nothing matches. Try Everything or refresh.'}
+          {!showLockedDust && buriedCount > 0
+            ? `No cash or clock deals right now. ${buriedCount} locked/dust rows are hidden — turn on Show locked/dust if you want the noise.`
+            : kindFilter === 'all'
+              ? 'No auctions on this chain yet. Hit Refresh, or switch the chain chip.'
+              : 'Nothing matches. Try Everything or refresh.'}
         </p>
       ) : null}
 
