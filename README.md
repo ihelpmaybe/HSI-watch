@@ -6,7 +6,7 @@ Sibling to [HEX Watch](https://github.com/ihelpmaybe/HEX-watch) (stake tracker).
 
 You add public addresses. The app reads HSIM ownership and Hedron `liquidationList` data over public RPCs / explorer log APIs. Watchlist + auction cache stay in `localStorage`. No seed phrases, private keys, wallet connection, or signing.
 
-Fair-use HEX brand styling. **Unofficial** — not affiliated with HEX.COM or Hedron.
+Fair-use HEX brand styling. **Unofficial** — not affiliated with HEX.COM or Hedron. Not financial advice.
 
 ## Features (v1)
 

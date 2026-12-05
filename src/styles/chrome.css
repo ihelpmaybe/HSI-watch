@@ -429,3 +429,16 @@ button.ghost:disabled {
   background: rgba(255, 255, 255, 0.05);
   text-decoration: none;
 }
+
+.donate-foot {
+  margin-top: 1.25rem;
+  padding: 0 1rem 1.5rem;
+  text-align: center;
+}
+
+.donate-foot-note {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}

@@ -17,5 +17,10 @@ export function DonateFoot() {
     document.body.appendChild(s);
   }, []);
 
-  return <div id="ihmb-footer" />;
+  return (
+    <div className="donate-foot">
+      <p className="donate-foot-note">Unofficial · watch-only · not financial advice</p>
+      <div id="ihmb-footer" />
+    </div>
+  );
 }
