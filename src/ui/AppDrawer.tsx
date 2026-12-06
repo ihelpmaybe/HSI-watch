@@ -51,12 +51,15 @@ export function AppDrawer({
     }
   }
 
+  if (!open) {
+    return <div className="drawer-root" aria-hidden="true" />
+  }
+
   return (
-    <div className={`drawer-root${open ? ' is-open' : ''}`} aria-hidden={!open}>
+    <div className="drawer-root is-open">
       <button
         type="button"
         className="drawer-scrim"
-        tabIndex={open ? 0 : -1}
         aria-label="Close menu"
         onClick={onClose}
       />
