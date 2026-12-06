@@ -14,5 +14,5 @@
   "footer": true,
   "analytics": true,
   "sealed": false,
-  "notes": "Watch-only Vite board. Public addresses + RPC reads only — no wallet connect, signing, or always-on server. Live face is hub Pages under /HSI-watch/."
+  "notes": "Watch-only Vite board. Public addresses + RPC reads only — no wallet connect, signing, or always-on server. Live face is this repo’s GitHub Pages (gh-pages) at /HSI-watch/. Renovate handles non-major bumps; Dependabot is on disk for security PRs."
 }
