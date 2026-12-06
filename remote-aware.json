@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "HSI-watch",
+  "name": "HSI Watch",
+  "visit_slug": "hsi-watch",
+  "public": true,
+  "repo": "https://github.com/ihelpmaybe/HSI-watch",
+  "faces": [
+    { "role": "hub", "url": "https://ihelpmaybe.github.io/HSI-watch/" }
+  ],
+  "health_url": null,
+  "dependabot": true,
+  "package_dirs": ["."],
+  "footer": true,
+  "analytics": true,
+  "sealed": false,
+  "notes": "Watch-only Vite board. Public addresses + RPC reads only — no wallet connect, signing, or always-on server. Live face is hub Pages under /HSI-watch/."
+}
