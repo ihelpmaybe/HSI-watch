@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local watch-only Hedron HSI + auction board for Ethereum and PulseChain. No wallets, keys, or signing.",
+  "description": "HSI Watch — watch-only Hedron HSI + auction board for Ethereum and PulseChain. No wallets, keys, or signing.",
   "license": "MIT",
   "scripts": {
     "dev": "vite",

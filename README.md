@@ -1,14 +1,17 @@
-# HEX HSI Watch
+# HSI Watch
 
 Local **watch-only** board for Hedron HEX Stake Instances (HSIs) and open loan-liquidation auctions on **Ethereum** and **PulseChain**.
 
 Sibling to [HEX Watch](https://github.com/ihelpmaybe/HEX-watch) (stake tracker). This app does **not** merge into HEX Watch and does **not** place bids or create listings.
 
-You add public addresses. The app reads HSIM ownership and Hedron `liquidationList` data over public RPCs / explorer log APIs. Watchlist + auction cache stay in `localStorage`. No seed phrases, private keys, wallet connection, or signing.
+You add public addresses. The app reads HSIM ownership and Hedron `liquidationList` data over public RPCs / explorer log APIs. Watchlist + auction cache stay in `localStorage`. No seed phrases, private keys, wallet connection, or signing. There is **no** always-on server to keep up — it is a static Pages face.
 
 Fair-use HEX brand styling. **Unofficial** — not affiliated with HEX.COM or Hedron. Not financial advice.
 
-## Features (v1)
+**Live:** https://ihelpmaybe.github.io/HSI-watch/  
+**Visit slug:** `hsi-watch`
+
+## Features
 
 1. **Owned HSIs** — watchlist → detokenized + tokenized HSIs via Hedron HSIM (`hsiCount` / `hsiLists` / NFT enumeration).
 2. **Auctions** — open Hedron loan liquidations from recent `LoanLiquidateStart` explorer logs (not a full-chain RPC crawl), enriched with live bid + stake basics. Deep links to Hedron / Icosa / explorer.
@@ -31,6 +34,8 @@ Open **Help** on the live board for:
 npm install
 npm run dev
 ```
+
+Requires Node 22+.
 
 ## Smoke path
 
@@ -62,6 +67,10 @@ BASE_PATH=/HSI-watch/ npm run build
 ```
 
 Publish `dist` to the hub Pages path (or the repo Pages workflow if configured).
+
+## Teach
+
+Class kit under [`teach/`](./teach/COURSE.md) — course, PPTX, speech, teach-others, Google Slides path.
 
 ## Stack
 

@@ -20,7 +20,7 @@ export function DonateFoot() {
   return (
     <div className="donate-foot">
       <p className="donate-foot-note">Unofficial · watch-only · not financial advice</p>
-      <div id="ihmb-footer" />
+      <div id="ihmb-footer" data-ihmb-site="hsi-watch" />
     </div>
   );
 }

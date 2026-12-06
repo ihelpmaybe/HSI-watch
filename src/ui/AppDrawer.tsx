@@ -64,7 +64,7 @@ export function AppDrawer({
         <div className="drawer-head">
           <p className="drawer-brand">
             <BrandLogo className="brand-logo drawer-mark" />
-            <span className="brand-title">HEX HSI Watch</span>
+            <span className="brand-title">HSI Watch</span>
           </p>
           <button type="button" className="ghost drawer-close" onClick={onClose}>
             Close

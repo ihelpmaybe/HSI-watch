@@ -19,6 +19,7 @@ import {
 } from './auctions'
 import { dealRank, inDefaultDealLane } from './dealLanes'
 import { tokenInHex, basisRegime } from './format'
+import { hitVisit } from './visitPixel'
 
 export type View = 'alpha' | 'owned' | 'auctions' | 'addresses' | 'help'
 export type ChainFilter = ChainKey | 'both'
@@ -191,6 +192,7 @@ export function useHsiWatch() {
       setOwned(result.rows)
       setOwnedErrors(result.errors)
       setOwnedAt(result.observedAt)
+      hitVisit('hsi-watch', 'lookup')
     } finally {
       setOwnedLoading(false)
     }

@@ -98,7 +98,7 @@ export function App() {
         </button>
         <BrandLogo className="brand-logo" />
         <div className="brand-copy">
-          <h1>HEX HSI Watch</h1>
+          <h1>HSI Watch</h1>
           <p>
             {hasDemos ? 'Demo data · ' : ''}
             Your wallet · what to do · unofficial

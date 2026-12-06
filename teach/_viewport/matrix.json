@@ -1,0 +1,86 @@
+[
+  {
+    "name": "phone-narrow",
+    "ask": [
+      360,
+      800
+    ],
+    "shot": [
+      360,
+      800
+    ],
+    "path": "HSI-watch\\teach\\_viewport\\phone-narrow.png"
+  },
+  {
+    "name": "phone-tall",
+    "ask": [
+      390,
+      844
+    ],
+    "shot": [
+      390,
+      844
+    ],
+    "path": "HSI-watch\\teach\\_viewport\\phone-tall.png"
+  },
+  {
+    "name": "phone-wide",
+    "ask": [
+      430,
+      932
+    ],
+    "shot": [
+      430,
+      932
+    ],
+    "path": "HSI-watch\\teach\\_viewport\\phone-wide.png"
+  },
+  {
+    "name": "fold-cover",
+    "ask": [
+      280,
+      653
+    ],
+    "shot": [
+      280,
+      653
+    ],
+    "path": "HSI-watch\\teach\\_viewport\\fold-cover.png"
+  },
+  {
+    "name": "fold-inner",
+    "ask": [
+      717,
+      512
+    ],
+    "shot": [
+      717,
+      512
+    ],
+    "path": "HSI-watch\\teach\\_viewport\\fold-inner.png"
+  },
+  {
+    "name": "tablet",
+    "ask": [
+      768,
+      1024
+    ],
+    "shot": [
+      768,
+      1024
+    ],
+    "path": "HSI-watch\\teach\\_viewport\\tablet.png"
+  },
+  {
+    "name": "tablet-land",
+    "ask": [
+      1024,
+      768
+    ],
+    "shot": [
+      1024,
+      768
+    ],
+    "path": "HSI-watch\\teach\\_viewport\\tablet-land.png"
+  }
+]
