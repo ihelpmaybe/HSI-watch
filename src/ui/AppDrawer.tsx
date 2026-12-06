@@ -9,7 +9,7 @@ import { BrandLogo } from '../BrandLogo'
 import type { View } from '../useHsiWatch'
 
 const NAV: { id: View; label: string }[] = [
-  { id: 'alpha', label: 'Alpha' },
+  { id: 'alpha', label: 'Now' },
   { id: 'auctions', label: 'Deals' },
   { id: 'owned', label: 'My HSIs' },
   { id: 'addresses', label: 'Wallets · RPCs' },

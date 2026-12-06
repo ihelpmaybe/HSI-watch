@@ -10,12 +10,16 @@ export function OwnedView({
   observedAt,
   loading,
   emptyWatchlist,
+  onPasteWallet,
+  onOpenWallets,
 }: {
   rows: OwnedHsi[]
   errors: string[]
   observedAt: string | null
   loading: boolean
   emptyWatchlist: boolean
+  onPasteWallet?: () => void
+  onOpenWallets?: () => void
 }) {
   const allKeep =
     rows.length > 0 && rows.every((r) => r.sellEdgeUsdNum != null && r.sellEdgeUsdNum < -0.5)
@@ -44,7 +48,21 @@ export function OwnedView({
         </div>
       ) : null}
       {emptyWatchlist ? (
-        <p className="empty">No watched addresses yet. Open Wallets to add one.</p>
+        <div className="empty empty-actions-block">
+          <p>No watched addresses yet. Paste a public wallet on Now — or manage the list under Wallets.</p>
+          <div className="empty-actions">
+            {onPasteWallet ? (
+              <button type="button" className="btn primary" onClick={onPasteWallet}>
+                Paste on Now
+              </button>
+            ) : null}
+            {onOpenWallets ? (
+              <button type="button" className="btn" onClick={onOpenWallets}>
+                Open Wallets
+              </button>
+            ) : null}
+          </div>
+        </div>
       ) : null}
       {!loading && !emptyWatchlist && rows.length === 0 ? (
         <p className="empty">No HSIs found for these addresses on the selected chains.</p>
@@ -83,6 +101,8 @@ function OwnedCard({ row, quiet }: { row: OwnedHsi; quiet?: boolean }) {
         className="panel-summary"
         role="button"
         tabIndex={0}
+        aria-expanded={open}
+        aria-label={open ? 'Hide HSI numbers' : 'Show more HSI numbers'}
         onClick={() => setOpen((v) => !v)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
