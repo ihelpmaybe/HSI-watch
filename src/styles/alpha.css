@@ -2,6 +2,8 @@
 .alpha-home {
   display: grid;
   gap: 0.85rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .alpha-address {
@@ -11,6 +13,8 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .alpha-address-label {
@@ -67,6 +71,8 @@
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(255, 0, 255, 0.12), transparent 55%),
     rgba(26, 26, 26, 0.95);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .alpha-now-kicker {
@@ -103,6 +109,8 @@
 .alpha-section {
   display: grid;
   gap: 0.55rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .site-donate {
@@ -153,12 +161,16 @@
   outline: none;
 }
 
-.alpha-stakes {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+.alpha-stakes,
+.alpha-moves {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.alpha-moves {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+@media (min-width: 700px) {
+  .alpha-stakes,
+  .alpha-moves {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
 }
 
 .alpha-stakes .alpha-section-h,
@@ -184,6 +196,8 @@
   border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .move-card.tone-go,
