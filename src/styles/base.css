@@ -81,6 +81,17 @@ input {
   max-width: 1280px;
   margin: 0 auto;
   padding: 1rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom));
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+@media (max-width: 380px) {
+  .app {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
 }
 
 .topbar {
