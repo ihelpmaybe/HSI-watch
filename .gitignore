@@ -7,3 +7,11 @@ public/version.json
 .env
 .env.*
 !.env.example
+
+# Local phone / UI dumps
+teach/_viewport/phone-device-*.png
+teach/_viewport/live-*.png
+teach/_viewport/ui-dump.xml
+teach/_viewport/phone-device-settled.png
+teach/_viewport/matrix-live.json
+scripts/_parse_ui_dump.py

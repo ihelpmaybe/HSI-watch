@@ -20,14 +20,14 @@ npm run build
 npm run preview
 ```
 
-Hub Pages build uses `BASE_PATH=/HSI-watch/ npm run build`, then publish `dist` to the hub path (or the repo Pages workflow).
+Pages build uses `BASE_PATH=/HSI-watch/ npm run build`. Live publishes from the `gh-pages` branch.
 
 ## Docs & teach
 
 - Stranger path lives in `README.md`
 - Class kit: `teach/COURSE.md` (+ PPTX, speech, teach-others)
-- Keep public copy and commits free of operator diary / process slang
+- Keep product docs and commits in plain engineering English
 
 ## Dependencies
 
-Exact versions in `package.json`. Dependabot opens PRs — review before merge; no automerge.
+Exact versions in `package.json` (no floating ranges). Renovate opens non-major PRs; Dependabot covers the security surface. Review before merge — no automerge.

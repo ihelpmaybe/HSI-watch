@@ -8,8 +8,15 @@ You add public addresses. The app reads HSIM ownership and Hedron `liquidationLi
 
 Fair-use HEX brand styling. **Unofficial** — not affiliated with HEX.COM or Hedron. Not financial advice.
 
-**Live:** https://ihelpmaybe.github.io/HSI-watch/  
-**Visit slug:** `hsi-watch`
+## Not affiliated
+
+This project is an independent build. It is not Hedron’s official UI and not a bidding desk. Bid and create listings only on Hedron / Icosa after you leave this board.
+
+## Live
+
+https://ihelpmaybe.github.io/HSI-watch/
+
+Visit slug: `hsi-watch`
 
 ## Features
 
@@ -60,13 +67,13 @@ npm run preview
 
 ## Deploy
 
-Live hub face: `https://ihelpmaybe.github.io/HSI-watch/`.
+Live face is GitHub Pages for this repo (`gh-pages`), URL path `/HSI-watch/`.
 
 ```bash
 BASE_PATH=/HSI-watch/ npm run build
 ```
 
-Publish `dist` to the hub Pages path (or the repo Pages workflow if configured).
+Publish `dist` to the `gh-pages` branch (the Pages workflow builds the same way when the github-pages environment allows the `source` branch).
 
 ## Teach
 
@@ -84,6 +91,10 @@ Class kit under [`teach/`](./teach/COURSE.md) — course, PPTX, speech, teach-ot
 - Watchlist and auction cache stay in `localStorage`
 - Network calls send only public addresses / public contract reads
 - No Google/Meta analytics SDK. Optional anonymous session visit count via the ihelpmaybe hub pixel (dedicated visits sheet only).
+
+## Security
+
+See [`SECURITY.md`](./SECURITY.md).
 
 ## License
 
