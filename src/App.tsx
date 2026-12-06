@@ -164,7 +164,7 @@ export function App() {
           className={view === 'alpha' ? 'active' : undefined}
           onClick={() => setView('alpha')}
         >
-          Alpha
+          Now
         </button>
         <button
           type="button"
@@ -263,6 +263,8 @@ export function App() {
           observedAt={ownedAt}
           loading={ownedLoading}
           emptyWatchlist={watchlist.length === 0}
+          onPasteWallet={() => setView('alpha')}
+          onOpenWallets={() => setView('addresses')}
         />
       ) : null}
 

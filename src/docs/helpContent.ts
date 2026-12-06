@@ -36,7 +36,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       'Top nav switches the main board. Brief / Detail (top right) changes how much explanation each card shows — not which chain data is loaded.',
     ],
     bullets: [
-      'Alpha — opportunity-style board: owned HSI ideas + deal highlights. Entry point for “what can I look at next.”',
+      'Now — home board: market read, deal highlights, and owned HSI ideas. Paste a public wallet here first.',
       'Deals — open Hedron loan liquidations (live / liquidatable / upcoming), sorted by edge, ending soon, or size. Deep links out to Hedron / Icosa / explorers to act.',
       'My HSIs — HSIs owned by your watched addresses (detokenized + tokenized via HSIM). Principal, shares, days, sell-edge style verdicts.',
       'Wallets · RPCs — add / label / remove public addresses, load or clear demo data, and paste custom HTTPS RPCs (yours tried first on refresh).',
@@ -49,7 +49,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     paragraphs: [
       'Owned HSIs: for each watched address, the app reads HSIM counts and lists (and NFT enumeration when tokenized), then reads each HSI clone for stake basics.',
       'Deals / auctions: recent LoanLiquidateStart-style activity is pulled from explorer-indexed logs (not a full-chain RPC crawl), then enriched with live bid + stake fields.',
-      'Auctions load when you open Deals or Alpha and cache locally so My HSIs stays snappy. Refresh re-fetches.',
+      'Auctions load when you open Deals or Now and cache locally so My HSIs stays snappy. Refresh re-fetches.',
       'Chain filter (Both / ETH / PLS) only changes which chain rows you see — addresses are the same 0x on both chains for this stack.',
     ],
   },
@@ -129,7 +129,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       'Where is my list stored? localStorage on this device (watchlist + auction cache).',
       'Why is Deals empty or slow? Explorer log windows and RPC limits. Refresh; try again; or paste a custom HTTPS RPC under Wallets · RPCs.',
       'Brief vs Detail? Copy density only. Same underlying numbers.',
-      'Alpha vs Deals? Alpha is a curated “what to look at” board; Deals is the full auction table.',
+      'Now vs Deals? Now is the curated “what to look at” board; Deals is the full auction table.',
       'Same address on ETH and PLS? Yes for these contracts — filter chooses which chain’s state you display.',
       'Phone install / PWA? Use as a normal web page. Do not rely on Add to Home Screen as an installable app.',
       'Official? No. Unofficial. Verify every address on an explorer you trust before acting.',

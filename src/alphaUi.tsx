@@ -270,7 +270,7 @@ export function AlphaView({
       ) : null}
 
       <div className="alpha-now">
-        <p className="alpha-now-kicker">{loading ? 'Loading tape…' : 'Right now'}</p>
+        <p className="alpha-now-kicker">{loading ? 'Loading board…' : 'Right now'}</p>
         <h2 className="alpha-summary">{board.summary}</h2>
         {quotes.source === 'none' ? (
           <p className="alpha-market-line">Prices loading…</p>

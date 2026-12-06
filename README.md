@@ -31,7 +31,7 @@ Auctions load **lazily** when you open that tab and cache locally so Owned HSIs 
 
 Open **Help** on the live board for:
 
-- What Alpha / Deals / My HSIs / Wallets do
+- What Now / Deals / My HSIs / Wallets do
 - FAQ (watch-only, no bidding, localStorage, Brief vs Detail)
 - Contract cards (HEX · eHEX · HDRN · ICSA · HSIM · HSI template · WAATSA · flow) with explorer links
 

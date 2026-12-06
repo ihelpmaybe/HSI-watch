@@ -136,6 +136,8 @@ export function AuctionCard({
         className="panel-summary"
         role="button"
         tabIndex={0}
+        aria-expanded={open}
+        aria-label={open ? 'Hide deal numbers' : 'Show more deal numbers'}
         onClick={() => setOpen((v) => !v)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {

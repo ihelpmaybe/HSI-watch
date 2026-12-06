@@ -16,7 +16,7 @@ Sibling to HEX Watch, which tracks stakes. HSI Watch stays its own app. Do not t
 
 ## Slide 4
 
-Open the live face: ihelpmaybe.github.io slash HSI-watch. Dark first paint. Menu covers Alpha, Deals, My HSIs, Wallets, and Help.
+Open the live face: ihelpmaybe.github.io slash HSI-watch. Dark first paint. Menu covers Now, Deals, My HSIs, Wallets, and Help.
 
 ## Slide 5
 
