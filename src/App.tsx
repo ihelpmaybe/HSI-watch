@@ -306,10 +306,8 @@ export function App() {
       ) : null}
 
       {view === 'help' ? <HelpView /> : null}
-      </main>
-
-
       <DonateFoot />
+      </main>
     </div>
   )
 }
