@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { BrandLogo } from './BrandLogo'
 import { tokenMoney, formatHexBasis } from './format'
 import { AddressesView, AuctionsView, OwnedView } from './dealsUi'
@@ -196,6 +196,8 @@ export function App() {
         </button>
       </nav>
 
+      <main className="main">
+
       <div className="toolbar">
         <div className="chip-row" role="group" aria-label="Chain filter">
           {(
@@ -304,6 +306,8 @@ export function App() {
       ) : null}
 
       {view === 'help' ? <HelpView /> : null}
+      </main>
+
 
       <DonateFoot />
     </div>
