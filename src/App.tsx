@@ -306,8 +306,9 @@ export function App() {
       ) : null}
 
       {view === 'help' ? <HelpView /> : null}
-      <DonateFoot />
+      <p className="donate-foot-note">Unofficial · watch-only · not financial advice</p>
       </main>
+      <DonateFoot />
     </div>
   )
 }
