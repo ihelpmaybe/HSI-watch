@@ -3,7 +3,6 @@ import { BrandLogo } from './BrandLogo'
 import { tokenMoney, formatHexBasis } from './format'
 import { AddressesView, AuctionsView, OwnedView } from './dealsUi'
 import { AlphaView } from './alphaUi'
-import { DonateFoot } from './DonateFoot'
 import { AppDrawer } from './ui/AppDrawer'
 import { HexBackdrop } from './ui/HexChrome'
 import { HelpView } from './ui/HelpView'
@@ -308,7 +307,6 @@ export function App() {
       {view === 'help' ? <HelpView /> : null}
       <p className="donate-foot-note">Unofficial · watch-only · not financial advice</p>
       </main>
-      <DonateFoot />
     </div>
   )
 }
